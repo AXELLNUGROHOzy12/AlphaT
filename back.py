@@ -280,7 +280,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    port = config.get("port", 8000)
+    port = int(os.environ.get("PORT", config.get("port", 8000)))
     server = HTTPServer(("0.0.0.0", port), Handler)
     print("=" * 55)
     print(f"  {config.get('nama_ai', 'AI')} backend siap jalan!")
